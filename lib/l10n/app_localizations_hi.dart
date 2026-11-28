@@ -35,6 +35,66 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => 'हटाएँ';
+
+  @override
+  String homeMoreOptions(String title) {
+    return '$title के लिए और विकल्प';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count स्क्रिप्ट हटाई गईं',
+      one: 'स्क्रिप्ट हटाई गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => 'पूर्ववत करें';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count स्क्रिप्ट हटाएँ?',
+      one: '1 स्क्रिप्ट हटाएँ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'इन्हें PromptFlow से हटा दिया जाएगा। आपकी आयात की गई मूल फ़ाइलें नहीं बदलेंगी।';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चुनी गईं',
+      one: '1 चुनी गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'सभी चुनें';
+
+  @override
+  String get homeClearSelection => 'चयन रद्द करें';
+
+  @override
+  String get homeEmptyTitle => 'अभी कोई स्क्रिप्ट नहीं है';
+
+  @override
+  String get homeEmptyHint => 'नई बनाएँ या .txt या .md फ़ाइल आयात करें।';
+
+  @override
   String get homeSampleFileName => 'udaharan.md';
 
   @override

@@ -35,6 +35,64 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => '删除';
+
+  @override
+  String homeMoreOptions(String title) {
+    return '$title 的更多选项';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已删除 $count 个脚本',
+      one: '已删除脚本',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => '撤销';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '删除 $count 个脚本？',
+      one: '删除 1 个脚本？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody => '它们将从 PromptFlow 中移除。你导入的原始文件不受影响。';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已选择 $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => '全选';
+
+  @override
+  String get homeClearSelection => '取消选择';
+
+  @override
+  String get homeEmptyTitle => '还没有脚本';
+
+  @override
+  String get homeEmptyHint => '新建一个，或导入 .txt 或 .md 文件。';
+
+  @override
   String get homeSampleFileName => 'shili.md';
 
   @override

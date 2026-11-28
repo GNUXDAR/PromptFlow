@@ -35,6 +35,67 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => 'Supprimer';
+
+  @override
+  String homeMoreOptions(String title) {
+    return 'Plus d’options pour $title';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scripts supprimés',
+      one: 'Script supprimé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => 'Annuler';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Supprimer $count scripts ?',
+      one: 'Supprimer 1 script ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'Ils seront supprimés de PromptFlow. Les fichiers originaux que vous avez importés ne sont pas modifiés.';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sélectionnés',
+      one: '1 sélectionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'Tout sélectionner';
+
+  @override
+  String get homeClearSelection => 'Annuler la sélection';
+
+  @override
+  String get homeEmptyTitle => 'Aucun script pour l’instant';
+
+  @override
+  String get homeEmptyHint =>
+      'Créez-en un nouveau ou importez un fichier .txt ou .md.';
+
+  @override
   String get homeSampleFileName => 'exemple.md';
 
   @override

@@ -45,6 +45,16 @@ void main() {
         expect(l.voiceDownloadPrompt('Español', 38), allOf(contains('Español'), contains('38')));
         expect(l.aboutOpenFailed('https://x.y'), contains('https://x.y'));
         expect(l.editorSection, startsWith('## '));
+        for (final n in [3, 5, 11, 100]) {
+          expect(l.homeDeleted(n), contains('$n'), reason: 'homeDeleted($n)');
+          expect(l.homeDeleteConfirmTitle(n), contains('$n'), reason: 'homeDeleteConfirmTitle($n)');
+          expect(l.homeSelected(n), contains('$n'), reason: 'homeSelected($n)');
+        }
+        for (final n in [1, 2]) {
+          expect(l.homeDeleted(n), isNotEmpty);
+          expect(l.homeDeleteConfirmTitle(n), isNotEmpty);
+        }
+        expect(l.homeMoreOptions('Mi guion'), contains('Mi guion'));
       });
     });
   }

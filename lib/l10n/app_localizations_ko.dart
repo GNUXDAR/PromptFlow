@@ -35,6 +35,65 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => '삭제';
+
+  @override
+  String homeMoreOptions(String title) {
+    return '$title 추가 옵션';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대본 $count개를 삭제했습니다',
+      one: '대본을 삭제했습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => '실행 취소';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대본 $count개를 삭제할까요?',
+      one: '대본 1개를 삭제할까요?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'PromptFlow에서 삭제됩니다. 가져온 원본 파일은 변경되지 않습니다.';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 선택됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => '모두 선택';
+
+  @override
+  String get homeClearSelection => '선택 취소';
+
+  @override
+  String get homeEmptyTitle => '아직 대본이 없습니다';
+
+  @override
+  String get homeEmptyHint => '새로 만들거나 .txt 또는 .md 파일을 가져오세요.';
+
+  @override
   String get homeSampleFileName => 'yeje.md';
 
   @override

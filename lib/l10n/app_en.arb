@@ -24,6 +24,45 @@
       }
     }
   },
+  "homeDelete": "Delete",
+  "homeMoreOptions": "More options for {title}",
+  "@homeMoreOptions": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDeleted": "{count, plural, =1{Script deleted} other{{count} scripts deleted}}",
+  "@homeDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeUndo": "Undo",
+  "homeDeleteConfirmTitle": "{count, plural, =1{Delete 1 script?} other{Delete {count} scripts?}}",
+  "@homeDeleteConfirmTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDeleteConfirmBody": "They will be removed from PromptFlow. The original files you imported are not affected.",
+  "homeSelected": "{count, plural, =1{1 selected} other{{count} selected}}",
+  "@homeSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSelectAll": "Select all",
+  "homeClearSelection": "Cancel selection",
+  "homeEmptyTitle": "No scripts yet",
+  "homeEmptyHint": "Create a new one or import a .txt or .md file.",
   "homeSampleFileName": "sample.md",
   "@homeSampleFileName": {
     "description": "File name of the sample script created on first run. Keep the .md extension, use only letters, digits and dashes."

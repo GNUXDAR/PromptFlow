@@ -35,6 +35,73 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => 'Удалить';
+
+  @override
+  String homeMoreOptions(String title) {
+    return 'Другие действия для «$title»';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сценария удалено',
+      many: '$count сценариев удалено',
+      few: '$count сценария удалено',
+      one: '$count сценарий удалён',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => 'Отменить';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалить $count сценария?',
+      many: 'Удалить $count сценариев?',
+      few: 'Удалить $count сценария?',
+      one: 'Удалить $count сценарий?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'Они будут удалены из PromptFlow. Исходные импортированные файлы не затрагиваются.';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выбрано $count',
+      many: 'Выбрано $count',
+      few: 'Выбрано $count',
+      one: 'Выбран $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'Выбрать все';
+
+  @override
+  String get homeClearSelection => 'Отменить выбор';
+
+  @override
+  String get homeEmptyTitle => 'Сценариев пока нет';
+
+  @override
+  String get homeEmptyHint =>
+      'Создайте новый или импортируйте файл .txt или .md.';
+
+  @override
   String get homeSampleFileName => 'primer.md';
 
   @override

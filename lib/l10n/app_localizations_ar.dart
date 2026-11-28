@@ -35,6 +35,78 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => 'حذف';
+
+  @override
+  String homeMoreOptions(String title) {
+    return 'خيارات أخرى لـ $title';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حذف $count نص',
+      many: 'تم حذف $count نصًا',
+      few: 'تم حذف $count نصوص',
+      two: 'تم حذف نصين',
+      one: 'تم حذف النص',
+      zero: 'لم يُحذف أي نص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => 'تراجع';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف $count نص؟',
+      many: 'حذف $count نصًا؟',
+      few: 'حذف $count نصوص؟',
+      two: 'حذف نصين؟',
+      one: 'حذف نص واحد؟',
+      zero: 'حذف $count نص؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'ستتم إزالتها من PromptFlow. لن تتأثر الملفات الأصلية التي استوردتها.';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تحديد $count عنصر',
+      many: 'تم تحديد $count عنصرًا',
+      few: 'تم تحديد $count عناصر',
+      two: 'تم تحديد عنصرين',
+      one: 'تم تحديد عنصر واحد',
+      zero: 'لم يُحدَّد شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'تحديد الكل';
+
+  @override
+  String get homeClearSelection => 'إلغاء التحديد';
+
+  @override
+  String get homeEmptyTitle => 'لا توجد نصوص بعد';
+
+  @override
+  String get homeEmptyHint => 'أنشئ نصًا جديدًا أو استورد ملف .txt أو .md.';
+
+  @override
   String get homeSampleFileName => 'mithal.md';
 
   @override

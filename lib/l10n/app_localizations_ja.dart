@@ -35,6 +35,65 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => '削除';
+
+  @override
+  String homeMoreOptions(String title) {
+    return '$title のその他のオプション';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件の原稿を削除しました',
+      one: '原稿を削除しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => '元に戻す';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '原稿を $count 件削除しますか？',
+      one: '原稿を 1 件削除しますか？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'PromptFlow から削除されます。インポート元のファイルは変更されません。';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件選択中',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'すべて選択';
+
+  @override
+  String get homeClearSelection => '選択を解除';
+
+  @override
+  String get homeEmptyTitle => '原稿はまだありません';
+
+  @override
+  String get homeEmptyHint => '新規作成するか、.txt または .md ファイルをインポートしてください。';
+
+  @override
   String get homeSampleFileName => 'sanpuru.md';
 
   @override

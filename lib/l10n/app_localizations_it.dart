@@ -35,6 +35,66 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => 'Elimina';
+
+  @override
+  String homeMoreOptions(String title) {
+    return 'Altre opzioni per $title';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copioni eliminati',
+      one: 'Copione eliminato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => 'Annulla';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminare $count copioni?',
+      one: 'Eliminare 1 copione?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'Verranno rimossi da PromptFlow. I file originali che hai importato non vengono toccati.';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selezionati',
+      one: '1 selezionato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'Seleziona tutto';
+
+  @override
+  String get homeClearSelection => 'Annulla selezione';
+
+  @override
+  String get homeEmptyTitle => 'Ancora nessun copione';
+
+  @override
+  String get homeEmptyHint => 'Creane uno nuovo o importa un file .txt o .md.';
+
+  @override
   String get homeSampleFileName => 'esempio.md';
 
   @override

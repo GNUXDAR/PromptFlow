@@ -160,6 +160,72 @@ abstract class AppLocalizations {
   /// **'Edit {title}'**
   String homeEditScript(String title);
 
+  /// No description provided for @homeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get homeDelete;
+
+  /// No description provided for @homeMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options for {title}'**
+  String homeMoreOptions(String title);
+
+  /// No description provided for @homeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Script deleted} other{{count} scripts deleted}}'**
+  String homeDeleted(int count);
+
+  /// No description provided for @homeUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get homeUndo;
+
+  /// No description provided for @homeDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 script?} other{Delete {count} scripts?}}'**
+  String homeDeleteConfirmTitle(int count);
+
+  /// No description provided for @homeDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be removed from PromptFlow. The original files you imported are not affected.'**
+  String get homeDeleteConfirmBody;
+
+  /// No description provided for @homeSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 selected} other{{count} selected}}'**
+  String homeSelected(int count);
+
+  /// No description provided for @homeSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get homeSelectAll;
+
+  /// No description provided for @homeClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel selection'**
+  String get homeClearSelection;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No scripts yet'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new one or import a .txt or .md file.'**
+  String get homeEmptyHint;
+
   /// File name of the sample script created on first run. Keep the .md extension, use only letters, digits and dashes.
   ///
   /// In en, this message translates to:

@@ -35,6 +35,67 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get homeDelete => 'Löschen';
+
+  @override
+  String homeMoreOptions(String title) {
+    return 'Weitere Optionen für $title';
+  }
+
+  @override
+  String homeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Skripte gelöscht',
+      one: 'Skript gelöscht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeUndo => 'Rückgängig';
+
+  @override
+  String homeDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Skripte löschen?',
+      one: '1 Skript löschen?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDeleteConfirmBody =>
+      'Sie werden aus PromptFlow entfernt. Die importierten Originaldateien bleiben unverändert.';
+
+  @override
+  String homeSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ausgewählt',
+      one: '1 ausgewählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSelectAll => 'Alle auswählen';
+
+  @override
+  String get homeClearSelection => 'Auswahl aufheben';
+
+  @override
+  String get homeEmptyTitle => 'Noch keine Skripte';
+
+  @override
+  String get homeEmptyHint =>
+      'Erstelle ein neues oder importiere eine .txt- oder .md-Datei.';
+
+  @override
   String get homeSampleFileName => 'beispiel.md';
 
   @override
