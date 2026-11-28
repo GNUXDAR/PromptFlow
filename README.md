@@ -50,6 +50,18 @@ El texto avanza al ritmo de tu voz gracias a [Vosk](https://alphacephei.com/vosk
 * Protocolo WebSocket/UDP: [`docs/PROTOCOL.md`](docs/PROTOCOL.md)
 * Motor de scroll: [`lib/engine/scroll_engine.dart`](lib/engine/scroll_engine.dart) + [`lib/engine/prompter_painter.dart`](lib/engine/prompter_painter.dart)
 
+## Tus guiones
+
+Cada guion es un archivo `.md` o `.txt` en la carpeta de la app; en Linux, `~/Documentos/PromptFlow/`. Importar un archivo crea una copia, así que el original no se modifica.
+
+Para borrar guiones desde la pantalla de inicio:
+
+* **Desliza** un guion hacia un lado.
+* **Mantén pulsado** un guion para entrar en modo selección, marca varios (o *Seleccionar todo*) y pulsa la papelera. En el escritorio también sirven `Supr` para borrar y `Esc` para salir del modo selección.
+* Usa el menú **⋮** de un guion → *Eliminar*.
+
+Tras borrar, el aviso inferior ofrece **Deshacer** durante 5 segundos.
+
 ## Atajos (teclado y pedal)
 
 | Tecla | Acción |

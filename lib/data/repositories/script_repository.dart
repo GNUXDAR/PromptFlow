@@ -16,6 +16,14 @@ final class ScriptSummary {
   Map<String, Object?> toJson() => {'id': id, 'title': title};
 }
 
+/// Guion movido a la papelera interna: se puede restaurar (Deshacer) o
+/// borrar del todo.
+final class TrashedScript {
+  const TrashedScript({required this.originalPath, required this.trashPath});
+  final String originalPath;
+  final String trashPath;
+}
+
 /// Persistencia en disco local (sin nube). Los guiones son ficheros
 /// `.md`/`.txt` normales: se pueden editar también fuera de la app.
 class ScriptRepository {
@@ -76,4 +84,80 @@ class ScriptRepository {
   }
 
   Future<void> saveTo(String path, String content) => File(path).writeAsString(content, flush: true);
+
+  // ── Borrado con deshacer ──────────────────────────────────────────────
+  // Borrar mueve el archivo a `.trash/` (renombrar es atómico y conserva la
+  // fecha de modificación, así que al restaurar vuelve a su sitio en la
+  // lista). `list()` solo mira archivos del primer nivel: la papelera no
+  // aparece. Lo que queda en ella se vacía con [purge] o [emptyTrash].
+
+  static const _trashName = '.trash';
+  static const _firstRunMarker = '.initialized';
+
+  Future<Directory> get _trash async {
+    final dir = Directory('${(await root).path}${Platform.pathSeparator}$_trashName');
+    await dir.create(recursive: true);
+    return dir;
+  }
+
+  /// Mueve los guiones a la papelera. Los que ya no existen se ignoran.
+  Future<List<TrashedScript>> trash(Iterable<String> paths) async {
+    final trash = await _trash;
+    final stamp = DateTime.now().microsecondsSinceEpoch;
+    final out = <TrashedScript>[];
+    var i = 0;
+    for (final path in paths) {
+      final f = File(path);
+      if (!await f.exists()) continue;
+      final dest = '${trash.path}${Platform.pathSeparator}$stamp-${i++}-${idFor(path)}';
+      await f.rename(dest);
+      out.add(TrashedScript(originalPath: path, trashPath: dest));
+    }
+    return out;
+  }
+
+  /// Devuelve los guiones a su sitio. Si mientras tanto se creó otro con el
+  /// mismo nombre, el restaurado recibe un sufijo en vez de pisarlo.
+  Future<void> restore(Iterable<TrashedScript> items) async {
+    for (final t in items) {
+      final f = File(t.trashPath);
+      if (!await f.exists()) continue;
+      await f.rename(await _freePath(t.originalPath));
+    }
+  }
+
+  /// Borra definitivamente lo que estaba en la papelera.
+  Future<void> purge(Iterable<TrashedScript> items) async {
+    for (final t in items) {
+      final f = File(t.trashPath);
+      if (await f.exists()) await f.delete();
+    }
+  }
+
+  /// Vacía la papelera (restos de una sesión que se cerró antes de tiempo).
+  Future<void> emptyTrash() async {
+    final dir = Directory('${(await root).path}${Platform.pathSeparator}$_trashName');
+    if (await dir.exists()) await dir.delete(recursive: true);
+  }
+
+  /// `true` solo la primera vez que se abre la app en este equipo. Sirve para
+  /// crear el guion de ejemplo una única vez: si el usuario borra todos sus
+  /// guiones, la lista queda vacía en vez de reaparecer el ejemplo.
+  Future<bool> takeFirstRun() async {
+    final marker = File('${(await root).path}${Platform.pathSeparator}$_firstRunMarker');
+    if (await marker.exists()) return false;
+    await marker.writeAsString('1', flush: true);
+    return true;
+  }
+
+  static Future<String> _freePath(String path) async {
+    if (!await File(path).exists()) return path;
+    final dot = path.lastIndexOf('.');
+    final base = dot > path.lastIndexOf(Platform.pathSeparator) ? path.substring(0, dot) : path;
+    final ext = base.length == path.length ? '' : path.substring(dot);
+    for (var n = 2;; n++) {
+      final candidate = '$base ($n)$ext';
+      if (!await File(candidate).exists()) return candidate;
+    }
+  }
 }
